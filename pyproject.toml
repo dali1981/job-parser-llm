@@ -1,0 +1,67 @@
+[project]
+name = "job-parser-llm"
+version = "0.1.0"
+description = "Extract structured information from job postings using LLMs"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Job Parser Team", email = "team@jobparser.com"}
+]
+dependencies = [
+    "transformers>=4.36.0",
+    "torch>=2.0.0",
+    "accelerate>=0.25.0",
+    "sentencepiece>=0.1.99",
+    "protobuf>=3.20.0",
+    "pydantic>=2.0.0",
+    "tiktoken>=0.5.0",
+    "huggingface-hub>=0.20.0",
+    "bitsandbytes>=0.41.0; platform_machine != 'arm64' or platform_system != 'Darwin'",
+    "optimum>=1.16.0",
+    "psutil>=5.9.0",
+    "regex>=2023.0.0",
+    "numpy>=1.24.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",
+    "mypy>=1.7.0",
+]
+
+[tool.uv]
+dev-dependencies = [
+    "ipython>=8.18.0",
+    "jupyter>=1.0.0",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+#python_functions = ["test_*"]
+#addopts = "--cov=src/job_parser_llm --cov-report=html --cov-report=term-missing"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/job_parser_llm"]
